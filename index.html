@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عمر ودارين</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #0b0b0e;
+      color: #f4f4f5;
+      min-height: 100vh;
+    }
+    .box {
+      max-width: 380px;
+      margin: 18vh auto;
+      background: #16181f;
+      border: 1px solid #2b2f3a;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      margin-top: 10px;
+    }
+    input {
+      background: #0d0e12;
+      color: #fff;
+      border: 1px solid #373c4a;
+      text-align: center;
+    }
+    button {
+      border: 0;
+      background: #e11d48;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #err { color: #fb7185; font-size: 13px; min-height: 18px; margin-top: 8px; }
+    #app { display: none; max-width: 980px; margin: 0 auto; padding: 30px 16px 60px; }
+    .head { text-align: center; margin-bottom: 24px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: #16181f;
+      border: 1px solid #2b2f3a;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .card img { width: 100%; height: 260px; object-fit: cover; display: block; }
+    .meta {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="box" id="lock">
+    <h2>ذكريات عمر ودارين</h2>
+    <p style="color:#a1a1aa;font-size:13px;margin:0">اكتب كلمة السر</p>
+    <input id="pass" type="password" placeholder="20/6/2026" />
+    <button id="go" type="button">دخول</button>
+    <div id="err"></div>
+  </div>
+
+  <div id="app">
+    <div class="head">
+      <h1 id="title" style="margin:0 0 6px">عمر ودارين</h1>
+      <p id="sub" style="margin:0;color:#a1a1aa">ذكرياتنا</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      pass: "20/6/2026",
+      title: "عمر ودارين",
+      sub: "أجمل اللحظات",
+      items: [
+        { src: "IMG-20260421-WA009.jpg", date: "21/04/2026" },
+        { src: "IMG-20260518-WA005.jpg", date: "18/05/2026" },
+        { src: "IMG-20260601-WA005.jpg", date: "01/06/2026" },
+        { src: "IMG-20260621-WA044.jpg", date: "21/06/2026" },
+        { src: "IMG-20260621-WA045.jpg", date: "21/06/2026" },
+        { src: "IMG-20260708-WA013.jpg", date: "08/07/2026" },
+        { src: "IMG-20260827-WA000.jpg", date: "27/08/2026" },
+        { src: "IMG-20260919-WA005.jpg", date: "19/09/2026" },
+        { src: "IMG-20260919-WA008.jpg", date: "19/09/2026" }
+      ]
+    };
+
+    document.getElementById("title").textContent = CONFIG.title;
+    document.getElementById("sub").textContent = CONFIG.sub;
+
+    const grid = document.getElementById("grid");
+    CONFIG.items.forEach((x, i) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      const img = document.createElement("img");
+      img.src = x.src;
+      img.alt = "صورة " + (i + 1);
+      img.onerror = () => card.remove();
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.innerHTML = `<span>#${i + 1}</span><span>${x.date}</span>`;
+      card.append(img, meta);
+      grid.append(card);
+    });
+
+    function unlock() {
+      const val = document.getElementById("pass").value.trim();
+      if (val === CONFIG.pass) {
+        document.getElementById("lock").style.display = "none";
+        document.getElementById("app").style.display = "block";
+      } else {
+        document.getElementById("err").textContent = "كلمة السر غلط";
+      }
+    }
+
+    document.getElementById("go").onclick = unlock;
+    document.getElementById("pass").addEventListener("keydown", e => {
+      if (e.key === "Enter") unlock();
+    });
+  </script>
+</body>
+</html>
