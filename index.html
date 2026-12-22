@@ -103,23 +103,7 @@
 
     document.getElementById("title").textContent = CONFIG.title;
     document.getElementById("sub").textContent = CONFIG.sub;
-
-    const grid = document.getElementById("grid");
-    CONFIG.items.forEach((x, i) => {
-      const card = document.createElement("div");
-      card.className = "card";
-      const img = document.createElement("img");
-      img.src = x.src;
-      img.alt = "صورة " + (i + 1);
-      img.onerror = () => card.remove();
-      const meta = document.createElement("div");
-      meta.className = "meta";
-      meta.innerHTML = `<span>#${i + 1}</span><span>${x.date}</span>`;
-      card.append(img, meta);
-      grid.append(card);
-    });
-
-    function unlock() {
+card.className
       const val = document.getElementById("pass").value.trim();
       if (val === CONFIG.pass) {
         document.getElementById("lock").style.display = "none";
